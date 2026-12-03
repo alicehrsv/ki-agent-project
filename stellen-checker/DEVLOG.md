@@ -40,3 +40,8 @@
 - **Ziel:** Tool `lies_webseite` (requests + BeautifulSoup, Timeout 10 s, max. 15.000 Zeichen) und URL-Erkennung in `main.py` (beginnt mit `http`).
 - **Problem:** Skripte und Styles würden sonst als "Text" erscheinen; Netzwerkfehler dürfen den Agenten nicht abstürzen lassen.
 - **Lösung:** `script`/`style`/`noscript` werden entfernt, `get_text` liefert nur sichtbaren Text. Fehler fängt der Verteiler als Fehlertext ab. Tests mocken `requests.get` (Text, Kürzung, Fehlerfall).
+
+## Schritt 9 – README
+- **Ziel:** Anleitung, Beispiel-Ausgabe, Erklärung von Schleife und Struktur.
+- **Problem:** Die Beispiel-Ausgabe darf keine persönlichen Daten enthalten.
+- **Lösung:** Gekürzte, allgemein gehaltene Ausgabe; Hinweis, den Lebenslauf ohne Kontaktdaten abzulegen.

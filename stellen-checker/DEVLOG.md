@@ -20,3 +20,8 @@
 - **Ziel:** Sicherstellen, dass die Tools funktionieren und Pfad-Tricks scheitern.
 - **Problem:** Schreibtests dürfen nicht in das echte `notizen/` schreiben.
 - **Lösung:** `monkeypatch` setzt `SCHREIB_ORDNER` auf ein temporäres Verzeichnis. Geprüft werden Lesen, `../.env`, fehlende Datei, Schreiben, `../`-Ausbruch und der Verteiler.
+
+## Schritt 5 – Agent-Schleife
+- **Ziel:** `starte_agent(aufgabe, llm)`: Modell fragen, bei `finish_reason == "tool_calls"` Tools ausführen, Ergebnis mit passender `tool_call_id` zurückgeben, max. `MAX_DURCHLAEUFE` Runden. Die LLM-Funktion ist ein Parameter (für Mocks in Tests).
+- **Problem:** Beim ersten echten Lauf behauptete das Modell, die Notiz gespeichert zu haben, ohne das Tool aufzurufen, und riet im Tipp zu erfundener Erfahrung. Außerdem scheiterte `print` in der Windows-Konsole (cp1252) an Sonderzeichen.
+- **Lösung:** System-Prompt präzisiert (Tool muss aufgerufen werden, Tipp nur auf Fakten aus dem Lebenslauf, keine persönlichen Daten ausgeben). Die Konsolen-Kodierung wird in `main.py` (Schritt 7) auf UTF-8 gestellt.

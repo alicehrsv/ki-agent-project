@@ -25,3 +25,8 @@
 - **Ziel:** `starte_agent(aufgabe, llm)`: Modell fragen, bei `finish_reason == "tool_calls"` Tools ausführen, Ergebnis mit passender `tool_call_id` zurückgeben, max. `MAX_DURCHLAEUFE` Runden. Die LLM-Funktion ist ein Parameter (für Mocks in Tests).
 - **Problem:** Beim ersten echten Lauf behauptete das Modell, die Notiz gespeichert zu haben, ohne das Tool aufzurufen, und riet im Tipp zu erfundener Erfahrung. Außerdem scheiterte `print` in der Windows-Konsole (cp1252) an Sonderzeichen.
 - **Lösung:** System-Prompt präzisiert (Tool muss aufgerufen werden, Tipp nur auf Fakten aus dem Lebenslauf, keine persönlichen Daten ausgeben). Die Konsolen-Kodierung wird in `main.py` (Schritt 7) auf UTF-8 gestellt.
+
+## Schritt 6 – Tests für Agent-Schleife
+- **Ziel:** Schleife ohne echte API prüfen.
+- **Problem:** Echte API-Aufrufe wären langsam, unzuverlässig und verbrauchen Kontingent.
+- **Lösung:** Ein Mock-LLM wird als Parameter übergeben. Test 1: Tool wird genau einmal ausgeführt und `tool_result` hat die richtige `tool_call_id`. Test 2: Ein Modell, das ewig Tools aufruft, wird nach `MAX_DURCHLAEUFE` abgebrochen.

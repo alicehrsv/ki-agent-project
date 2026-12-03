@@ -21,6 +21,10 @@
            font-weight:700; font-size:1rem; cursor:pointer; }
   button:hover { filter:brightness(1.1); }
   button:disabled { opacity:.5; cursor:wait; }
+  #drop { margin-bottom:22px; padding:22px; text-align:center; border:2px dashed var(--rand); border-radius:14px;
+          color:var(--leise); transition:.15s; }
+  #drop.aktiv { border-color:var(--tuerkis); background:rgba(45,212,207,.1); color:var(--tuerkis); }
+  #drop.fertig { border-style:solid; border-color:var(--tuerkis); color:var(--tuerkis); }
   .hinweis { color:var(--leise); font-size:.9rem; margin-top:10px; }
   #status { margin:28px 0 0; color:var(--tuerkis); display:none; }
   .karte { background:var(--karte); border:1px solid var(--rand); border-left:5px solid var(--tuerkis);
@@ -39,6 +43,7 @@
 <main>
   <h1>Stellen<span>-Checker</span></h1>
   <p class="unter">Vergleicht eine Stellenanzeige mit deinem Lebenslauf: Was passt, was fehlt, und ein Tipp.</p>
+  <div id="drop">Lebenslauf hierher ziehen (.txt oder .md) – ersetzt daten/lebenslauf.md, Kontaktdaten werden entfernt</div>
   <form id="form">
     <input id="quelle" placeholder="URL der Stellenanzeige oder Pfad, z. B. stellen/beispiel.txt" required>
     <button id="knopf">Prüfen</button>
@@ -76,6 +81,18 @@ function zeige(text, ok) {
     box.append(karte(ok ? "Ergebnis" : "Fehler", text, ok ? "passt" : "fehler"));
   }
 }
+
+const drop = $("drop");
+["dragover", "dragenter"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add("aktiv"); }));
+["dragleave", "drop"].forEach(n => drop.addEventListener(n, () => drop.classList.remove("aktiv")));
+drop.addEventListener("drop", async e => {
+  e.preventDefault();
+  const datei = e.dataTransfer.files[0];
+  if (!datei || !/\.(txt|md)$/i.test(datei.name)) { drop.textContent = "Bitte eine .txt- oder .md-Datei ziehen."; return; }
+  const r = await fetch("/lebenslauf", { method: "POST", body: JSON.stringify({ text: await datei.text() }) });
+  drop.classList.toggle("fertig", r.ok);
+  drop.textContent = r.ok ? `✓ ${datei.name} gespeichert (Kontaktdaten entfernt)` : "Speichern fehlgeschlagen.";
+});
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();

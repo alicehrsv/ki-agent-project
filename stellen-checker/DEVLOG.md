@@ -50,3 +50,8 @@
 - **Ziel:** Schöne Oberfläche in Türkis und Dunkelblau statt Terminal.
 - **Problem:** Keine zusätzlichen Pakete gewünscht (Streamlit, Flask u. Ä. wären neu), und wenig Code.
 - **Lösung:** `web.py` nutzt den eingebauten `http.server` (nur lokal, Port 8000), `oberflaeche.html` ist eine einzige Datei mit CSS und JS. Das Ergebnis wird in die Karten "Passt", "Fehlt" und "Tipp" aufgeteilt. Der Auftragstext kommt aus `main.aufgabe_fuer`, damit er nicht doppelt existiert. Beim Test fiel ein Fehler im Umbau auf (`ort` fehlte), sofort behoben.
+
+## Erweiterung – Lebenslauf per Drag and Drop
+- **Ziel:** Lebenslauf auf die Seite ziehen statt Datei manuell zu kopieren.
+- **Problem:** PDFs bräuchten ein zusätzliches Paket (nicht erlaubt). Außerdem sollen keine Kontaktdaten an die API gehen.
+- **Lösung:** Nur `.txt`/`.md`. Der Browser liest die Datei, `POST /lebenslauf` speichert sie nach `daten/lebenslauf.md` (in `.gitignore`). `bereinige()` entfernt vorher Zeilen wie Adresse/Tel/E-Mail/Geburtsdatum sowie E-Mails und Telefonnummern per Regex (Datumsangaben bleiben). Adressen im Fließtext erkennt das nicht zuverlässig. Test in `tests/test_web.py`. Ein Fehler beim Schreiben des Patch-Skripts (verschluckte Escape-Zeichen) fiel durch Tests auf.

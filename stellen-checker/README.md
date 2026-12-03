@@ -30,7 +30,7 @@ Vorher `daten/lebenslauf.beispiel.md` nach `daten/lebenslauf.md` kopieren und mi
 
 ## Weboberfläche
 
-`python web.py` starten und http://127.0.0.1:8000 öffnen. URL oder Pfad eingeben, auf "Prüfen" klicken. Der Server läuft nur lokal und benötigt keine zusätzlichen Pakete.
+`python web.py` starten und http://127.0.0.1:8000 öffnen. URL oder Pfad eingeben, auf "Prüfen" klicken. Den eigenen Lebenslauf (`.txt`/`.md`) kann man auf die Seite ziehen. Er ersetzt `daten/lebenslauf.md`, Kontaktdaten (E-Mail, Telefon, Zeilen wie Adresse oder Geburtsdatum) werden vorher entfernt. Der Server läuft nur lokal und benötigt keine zusätzlichen Pakete.
 
 ## Wie die Agent-Schleife funktioniert
 

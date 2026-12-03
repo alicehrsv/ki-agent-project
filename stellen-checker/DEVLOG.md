@@ -10,3 +10,8 @@
 - **Problem:** Die Anthropic-API ist kostenpflichtig, das Projekt soll gratis laufen.
 - **Lösung:** Wechsel zu Groq (kostenloses Free-Tier, OpenAI-kompatible API, Tool Calling). Aufruf direkt mit `requests`, daher entfällt das Paket `anthropic`. Modell: `openai/gpt-oss-120b`. Key: `GROQ_API_KEY` in `.env`. Folge für die Schleife: statt `stop_reason == "tool_use"` gilt `finish_reason == "tool_calls"`, Tool-Ergebnisse gehen als Nachricht mit `role: "tool"` zurück.
   Hinweis: `llama-3.3-70b-versatile` war bei Groq nicht mehr verfügbar (404 model_not_found), daher `openai/gpt-oss-120b`. Manueller Test: Frage nach der Hauptstadt von Österreich → "Wien."
+
+## Schritt 3 – Datei-Tools
+- **Ziel:** `lies_datei`, `speichere_notiz`, Tool-Beschreibungen und ein Verteiler.
+- **Problem:** Der Agent darf nicht beliebige Dateien lesen oder schreiben (z. B. `../.env`).
+- **Lösung:** Pfade werden mit `pathlib` aufgelöst (`resolve()`) und mit `is_relative_to` gegen die erlaubten Ordner geprüft. Der Verteiler fängt alle Exceptions ab und gibt Fehlertexte zurück.

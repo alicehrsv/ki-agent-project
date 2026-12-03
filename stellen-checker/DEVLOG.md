@@ -15,3 +15,8 @@
 - **Ziel:** `lies_datei`, `speichere_notiz`, Tool-Beschreibungen und ein Verteiler.
 - **Problem:** Der Agent darf nicht beliebige Dateien lesen oder schreiben (z. B. `../.env`).
 - **Lösung:** Pfade werden mit `pathlib` aufgelöst (`resolve()`) und mit `is_relative_to` gegen die erlaubten Ordner geprüft. Der Verteiler fängt alle Exceptions ab und gibt Fehlertexte zurück.
+
+## Schritt 4 – Tests für Datei-Tools
+- **Ziel:** Sicherstellen, dass die Tools funktionieren und Pfad-Tricks scheitern.
+- **Problem:** Schreibtests dürfen nicht in das echte `notizen/` schreiben.
+- **Lösung:** `monkeypatch` setzt `SCHREIB_ORDNER` auf ein temporäres Verzeichnis. Geprüft werden Lesen, `../.env`, fehlende Datei, Schreiben, `../`-Ausbruch und der Verteiler.

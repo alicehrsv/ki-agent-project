@@ -45,3 +45,8 @@
 - **Ziel:** Anleitung, Beispiel-Ausgabe, Erklärung von Schleife und Struktur.
 - **Problem:** Die Beispiel-Ausgabe darf keine persönlichen Daten enthalten.
 - **Lösung:** Gekürzte, allgemein gehaltene Ausgabe; Hinweis, den Lebenslauf ohne Kontaktdaten abzulegen.
+
+## Erweiterung – Weboberfläche
+- **Ziel:** Schöne Oberfläche in Türkis und Dunkelblau statt Terminal.
+- **Problem:** Keine zusätzlichen Pakete gewünscht (Streamlit, Flask u. Ä. wären neu), und wenig Code.
+- **Lösung:** `web.py` nutzt den eingebauten `http.server` (nur lokal, Port 8000), `oberflaeche.html` ist eine einzige Datei mit CSS und JS. Das Ergebnis wird in die Karten "Passt", "Fehlt" und "Tipp" aufgeteilt. Der Auftragstext kommt aus `main.aufgabe_fuer`, damit er nicht doppelt existiert. Beim Test fiel ein Fehler im Umbau auf (`ort` fehlte), sofort behoben.

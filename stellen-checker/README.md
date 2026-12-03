@@ -28,6 +28,10 @@ python main.py stellen/beispiel.txt   # oder: python main.py https://...
 
 Vorher `daten/lebenslauf.beispiel.md` nach `daten/lebenslauf.md` kopieren und mit dem eigenen Lebenslauf überschreiben (ohne Adresse, Telefon etc.; die Datei wird nicht committet). Tests: `python -m pytest`.
 
+## Weboberfläche
+
+`python web.py` starten und http://127.0.0.1:8000 öffnen. URL oder Pfad eingeben, auf "Prüfen" klicken. Der Server läuft nur lokal und benötigt keine zusätzlichen Pakete.
+
 ## Wie die Agent-Schleife funktioniert
 
 1. `starte_agent` schickt System-Prompt, Aufgabe und Tool-Beschreibungen an das Modell (Groq, `openai/gpt-oss-120b`).
@@ -44,6 +48,7 @@ Die LLM-Funktion ist ein Parameter von `starte_agent`, so können Tests sie mock
 - `stellen_checker/tools.py`: `lies_datei`, `speichere_notiz`, `lies_webseite`, Beschreibungen, Verteiler
 - `stellen_checker/agent.py`: Agent-Schleife
 - `main.py`: Kommandozeile (Datei oder URL)
+- `web.py`, `oberflaeche.html`: Weboberfläche in Türkis und Dunkelblau
 - `tests/`: Tests für Tools (inkl. Pfad-Sicherheit) und Schleife (Mock-LLM)
 - `daten/`, `stellen/`, `notizen/`: Lebenslauf, Stellenanzeigen, Ausgaben
 - `DEVLOG.md`: Ziel, Problem und Lösung pro Schritt

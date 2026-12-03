@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellen-Checker</title>
+<style>
+  :root { --dunkel:#0a1f3c; --karte:#12305a; --rand:#1d4a80; --tuerkis:#2dd4cf; --text:#e8f4f8; --leise:#9fb8cc; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font:16px/1.55 system-ui,sans-serif; color:var(--text);
+         background:linear-gradient(160deg,#071729,var(--dunkel) 55%,#0d3b66); }
+  main { max-width:760px; margin:0 auto; padding:56px 20px; }
+  h1 { font-size:2.2rem; margin:0 0 6px; }
+  h1 span { color:var(--tuerkis); }
+  .unter { color:var(--leise); margin:0 0 28px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; }
+  input { flex:1 1 320px; padding:14px 16px; border-radius:12px; border:1px solid var(--rand);
+          background:var(--karte); color:var(--text); font-size:1rem; }
+  input:focus { outline:2px solid var(--tuerkis); border-color:transparent; }
+  button { padding:14px 26px; border:0; border-radius:12px; background:var(--tuerkis); color:var(--dunkel);
+           font-weight:700; font-size:1rem; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .hinweis { color:var(--leise); font-size:.9rem; margin-top:10px; }
+  #status { margin:28px 0 0; color:var(--tuerkis); display:none; }
+  .karte { background:var(--karte); border:1px solid var(--rand); border-left:5px solid var(--tuerkis);
+           border-radius:14px; padding:18px 22px; margin-top:18px; }
+  .karte.fehlt { border-left-color:#5aa7ff; }
+  .karte.tipp { border-left-color:#fff; }
+  .karte h2 { margin:0 0 8px; font-size:1.1rem; color:var(--tuerkis); }
+  .karte.fehlt h2 { color:#8ec5ff; }
+  .karte.tipp h2 { color:#fff; }
+  .karte ul { margin:0; padding-left:20px; }
+  .karte p { margin:0; }
+  .fehler { border-left-color:#ff7a8a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stellen<span>-Checker</span></h1>
+  <p class="unter">Vergleicht eine Stellenanzeige mit deinem Lebenslauf: Was passt, was fehlt, und ein Tipp.</p>
+  <form id="form">
+    <input id="quelle" placeholder="URL der Stellenanzeige oder Pfad, z. B. stellen/beispiel.txt" required>
+    <button id="knopf">Prüfen</button>
+  </form>
+  <p class="hinweis">Dein Lebenslauf wird lokal aus daten/lebenslauf.md gelesen.</p>
+  <p id="status">Der Agent liest Lebenslauf und Stelle … das dauert ein paar Sekunden.</p>
+  <div id="ergebnis"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+
+function karte(titel, text, klasse) {
+  const div = document.createElement("div");
+  div.className = "karte " + klasse;
+  const h = document.createElement("h2"); h.textContent = titel; div.append(h);
+  const zeilen = text.split("\n").map(z => z.trim()).filter(Boolean);
+  const punkte = zeilen.filter(z => /^[-•*]\s/.test(z));
+  if (punkte.length) {
+    const ul = document.createElement("ul");
+    punkte.forEach(z => { const li = document.createElement("li"); li.textContent = z.replace(/^[-•*]\s+/, ""); ul.append(li); });
+    div.append(ul);
+  } else {
+    const p = document.createElement("p"); p.textContent = zeilen.join(" "); div.append(p);
+  }
+  return div;
+}
+
+function zeige(text, ok) {
+  const box = $("ergebnis");
+  box.replaceChildren();
+  const m = text.replace(/\*\*/g, "").match(/Passt:([\s\S]*?)Fehlt:([\s\S]*?)Tipp:([\s\S]*)/);
+  if (ok && m) {
+    box.append(karte("Passt", m[1], "passt"), karte("Fehlt", m[2], "fehlt"), karte("Tipp", m[3], "tipp"));
+  } else {
+    box.append(karte(ok ? "Ergebnis" : "Fehler", text, ok ? "passt" : "fehler"));
+  }
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("knopf").disabled = true; $("status").style.display = "block"; $("ergebnis").replaceChildren();
+  try {
+    const r = await fetch("/", { method: "POST", body: JSON.stringify({ quelle: $("quelle").value }) });
+    zeige((await r.json()).text, r.ok);
+  } catch { zeige("Server nicht erreichbar. Läuft python web.py noch?", false); }
+  $("knopf").disabled = false; $("status").style.display = "none";
+});
+</script>
+</body>
+</html>

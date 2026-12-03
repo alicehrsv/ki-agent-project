@@ -1,0 +1,16 @@
+Junior Softwareentwickler:in (m/w/d) – Beispiel GmbH, Wien
+
+Aufgaben:
+- Entwicklung von Webanwendungen mit Java und Spring Boot
+- Frontend-Entwicklung mit Angular oder React
+- Arbeit mit PostgreSQL-Datenbanken
+- Mitarbeit im agilen Team (Scrum)
+
+Anforderungen:
+- Abgeschlossene HTL-Ausbildung in Informatik oder vergleichbar
+- Kenntnisse in Java und Spring Boot
+- Erfahrung mit Docker und CI/CD von Vorteil
+- Gute Deutsch- und Englischkenntnisse
+- Teamfähigkeit und Lernbereitschaft
+
+Wir bieten: Gehalt ab 3.000 € brutto, Homeoffice-Möglichkeit, Weiterbildung.

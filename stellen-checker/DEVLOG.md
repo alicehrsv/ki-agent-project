@@ -30,3 +30,8 @@
 - **Ziel:** Schleife ohne echte API prüfen.
 - **Problem:** Echte API-Aufrufe wären langsam, unzuverlässig und verbrauchen Kontingent.
 - **Lösung:** Ein Mock-LLM wird als Parameter übergeben. Test 1: Tool wird genau einmal ausgeführt und `tool_result` hat die richtige `tool_call_id`. Test 2: Ein Modell, das ewig Tools aufruft, wird nach `MAX_DURCHLAEUFE` abgebrochen.
+
+## Schritt 7 – CLI für Dateien
+- **Ziel:** `python main.py <pfad>` startet den Agenten, ohne Argument gibt es eine verständliche Meldung.
+- **Problem:** Beim Testen kam einmal HTTP 429 (Rate-Limit des Groq-Free-Tiers) als Traceback. Außerdem Konsole cp1252 (Sonderzeichen).
+- **Lösung:** `sys.stdout.reconfigure(encoding="utf-8")` und ein `except requests.HTTPError` mit kurzer Meldung. Nach einer Minute Wartezeit lief der komplette Durchlauf (lesen, vergleichen, Notiz speichern, ausgeben).

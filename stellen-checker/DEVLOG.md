@@ -35,3 +35,8 @@
 - **Ziel:** `python main.py <pfad>` startet den Agenten, ohne Argument gibt es eine verständliche Meldung.
 - **Problem:** Beim Testen kam einmal HTTP 429 (Rate-Limit des Groq-Free-Tiers) als Traceback. Außerdem Konsole cp1252 (Sonderzeichen).
 - **Lösung:** `sys.stdout.reconfigure(encoding="utf-8")` und ein `except requests.HTTPError` mit kurzer Meldung. Nach einer Minute Wartezeit lief der komplette Durchlauf (lesen, vergleichen, Notiz speichern, ausgeben).
+
+## Schritt 8 – Stellenanzeigen per URL
+- **Ziel:** Tool `lies_webseite` (requests + BeautifulSoup, Timeout 10 s, max. 15.000 Zeichen) und URL-Erkennung in `main.py` (beginnt mit `http`).
+- **Problem:** Skripte und Styles würden sonst als "Text" erscheinen; Netzwerkfehler dürfen den Agenten nicht abstürzen lassen.
+- **Lösung:** `script`/`style`/`noscript` werden entfernt, `get_text` liefert nur sichtbaren Text. Fehler fängt der Verteiler als Fehlertext ab. Tests mocken `requests.get` (Text, Kürzung, Fehlerfall).

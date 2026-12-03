@@ -13,8 +13,9 @@ def main() -> None:
         print("Bitte eine Stellenanzeige angeben: python main.py <pfad-oder-url>")
         sys.exit(1)
     quelle = sys.argv[1]
+    ort = "unter der URL" if quelle.startswith("http") else "in der Datei"
     try:
-        print(starte_agent(f"Vergleiche meinen Lebenslauf mit der Stellenanzeige in der Datei {quelle}."))
+        print(starte_agent(f"Vergleiche meinen Lebenslauf mit der Stellenanzeige {ort} {quelle}."))
     except requests.HTTPError as fehler:
         print(f"Fehler bei der API ({fehler.response.status_code}). Bei 429: kurz warten und erneut starten.")
         sys.exit(1)

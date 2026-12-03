@@ -1,6 +1,9 @@
 """Tool-Funktionen, Tool-Beschreibungen und Verteiler."""
 from pathlib import Path
 
+import requests
+from bs4 import BeautifulSoup
+
 from stellen_checker.config import BASIS, LESE_ORDNER, SCHREIB_ORDNER
 
 
@@ -29,6 +32,16 @@ def speichere_notiz(dateiname: str, text: str) -> str:
     return f"Notiz gespeichert: notizen/{ziel.name}"
 
 
+def lies_webseite(url: str) -> str:
+    """Lädt eine Webseite und gibt den sichtbaren Text (max. 15.000 Zeichen) zurück."""
+    antwort = requests.get(url, timeout=10)
+    antwort.raise_for_status()
+    suppe = BeautifulSoup(antwort.text, "html.parser")
+    for tag in suppe(["script", "style", "noscript"]):
+        tag.decompose()
+    return suppe.get_text(separator="\n", strip=True)[:15000]
+
+
 def _beschreibung(name: str, text: str, felder: dict[str, str]) -> dict:
     """Baut eine Tool-Beschreibung im Format der API."""
     parameter = {"type": "object", "required": list(felder),
@@ -41,9 +54,12 @@ TOOLS = [
                   {"pfad": "Relativer Pfad, z. B. daten/lebenslauf.md"}),
     _beschreibung("speichere_notiz", "Speichert einen Text als Notiz in notizen/.",
                   {"dateiname": "Dateiname, z. B. ergebnis.md", "text": "Inhalt der Notiz"}),
+    _beschreibung("lies_webseite", "Lädt eine Webseite und gibt ihren sichtbaren Text zurück.",
+                  {"url": "Vollständige URL, beginnt mit http"}),
 ]
 
-FUNKTIONEN = {"lies_datei": lies_datei, "speichere_notiz": speichere_notiz}
+FUNKTIONEN = {"lies_datei": lies_datei, "speichere_notiz": speichere_notiz,
+              "lies_webseite": lies_webseite}
 
 
 def fuehre_tool_aus(name: str, argumente: dict) -> str:

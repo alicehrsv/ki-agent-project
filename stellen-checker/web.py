@@ -37,7 +37,7 @@ def pruefe(quelle: str) -> tuple[int, str]:
         return 200, starte_agent(aufgabe_fuer(quelle))
     except requests.HTTPError as fehler:
         code = fehler.response.status_code
-        return 500, f"Fehler bei der API ({code}). Bei 429: kurz warten und erneut versuchen."
+        return 500, f"Fehler bei der API ({code}): {fehler.response.text[:400]}"
     except Exception as fehler:
         return 500, f"Fehler: {fehler}"
 

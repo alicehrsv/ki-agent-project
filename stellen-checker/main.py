@@ -22,7 +22,7 @@ def main() -> None:
     try:
         print(starte_agent(aufgabe_fuer(quelle)))
     except requests.HTTPError as fehler:
-        print(f"Fehler bei der API ({fehler.response.status_code}). Bei 429: kurz warten und erneut starten.")
+        print(f"Fehler bei der API ({fehler.response.status_code}): {fehler.response.text[:400]}")
         sys.exit(1)
 
 

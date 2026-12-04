@@ -62,3 +62,8 @@
 - **Lösung:** Ich habe bewusst `pypdf` ergänzt (neu in `requirements.txt`). Der Browser schickt die Datei roh an `POST /lebenslauf`; der Server erkennt PDFs an `%PDF`, liest den Text mit `pypdf`, entfernt Kontaktdaten mit `bereinige()` und speichert nur den bereinigten Text. Das PDF selbst wird nie auf die Platte geschrieben. Bei Scans ohne Text oder defekten Dateien gibt es eine Fehlermeldung statt einer leeren Datei.
 - **Geprüft** an einem echten Lebenslauf-PDF: Telefon, E-Mail, Adresse, PLZ, Geburtsdatum und Staatsangehörigkeit fehlten danach, Ausbildung und Skills blieben.
 - **Grenze:** Der Name und Adressen im Fließtext werden nicht erkannt. Zwei Bugs beim Schreiben des Codes (verschluckte `\n` bei Patch-Skripten, zu simples Test-PDF) fielen durch Ausführen und Tests auf und wurden behoben.
+
+## Fehlersuche – 429 genauer anzeigen
+- **Ziel:** Herausfinden, warum trotz Wartezeit ein 429 kommt, ohne Tokens für Testläufe zu verbrauchen.
+- **Problem:** Die Fehlermeldung zeigte nur den Statuscode, nicht den Grund von Groq.
+- **Lösung:** `web.py` und `main.py` geben jetzt den Antworttext der API aus (gekürzt auf 400 Zeichen). Er nennt Limit, Verbrauch und angefragte Tokens.

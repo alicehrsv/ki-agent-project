@@ -55,3 +55,10 @@
 - **Ziel:** Lebenslauf auf die Seite ziehen statt Datei manuell zu kopieren.
 - **Problem:** PDFs bräuchten ein zusätzliches Paket (nicht erlaubt). Außerdem sollen keine Kontaktdaten an die API gehen.
 - **Lösung:** Nur `.txt`/`.md`. Der Browser liest die Datei, `POST /lebenslauf` speichert sie nach `daten/lebenslauf.md` (in `.gitignore`). `bereinige()` entfernt vorher Zeilen wie Adresse/Tel/E-Mail/Geburtsdatum sowie E-Mails und Telefonnummern per Regex (Datumsangaben bleiben). Adressen im Fließtext erkennt das nicht zuverlässig. Test in `tests/test_web.py`. Ein Fehler beim Schreiben des Patch-Skripts (verschluckte Escape-Zeichen) fiel durch Tests auf.
+
+## Zusätzliche Funktion (von mir nachträglich ergänzt) – PDF-Upload ohne persönliche Daten
+- **Ziel:** Den Lebenslauf als PDF hochladen können, ohne dass persönliche Daten gespeichert (oder an die API geschickt) werden. Das war nicht Teil der ursprünglichen Aufgabe.
+- **Problem:** Textauslesen aus PDFs geht nicht mit den bisher erlaubten Paketen.
+- **Lösung:** Ich habe bewusst `pypdf` ergänzt (neu in `requirements.txt`). Der Browser schickt die Datei roh an `POST /lebenslauf`; der Server erkennt PDFs an `%PDF`, liest den Text mit `pypdf`, entfernt Kontaktdaten mit `bereinige()` und speichert nur den bereinigten Text. Das PDF selbst wird nie auf die Platte geschrieben. Bei Scans ohne Text oder defekten Dateien gibt es eine Fehlermeldung statt einer leeren Datei.
+- **Geprüft** an einem echten Lebenslauf-PDF: Telefon, E-Mail, Adresse, PLZ, Geburtsdatum und Staatsangehörigkeit fehlten danach, Ausbildung und Skills blieben.
+- **Grenze:** Der Name und Adressen im Fließtext werden nicht erkannt. Zwei Bugs beim Schreiben des Codes (verschluckte `\n` bei Patch-Skripten, zu simples Test-PDF) fielen durch Ausführen und Tests auf und wurden behoben.

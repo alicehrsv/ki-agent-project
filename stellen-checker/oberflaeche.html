@@ -43,7 +43,7 @@
 <main>
   <h1>Stellen<span>-Checker</span></h1>
   <p class="unter">Vergleicht eine Stellenanzeige mit deinem Lebenslauf: Was passt, was fehlt, und ein Tipp.</p>
-  <div id="drop">Lebenslauf hierher ziehen (.txt oder .md) – ersetzt daten/lebenslauf.md, Kontaktdaten werden entfernt</div>
+  <div id="drop">Lebenslauf hierher ziehen (.pdf, .txt oder .md) – ersetzt daten/lebenslauf.md, Kontaktdaten werden entfernt</div>
   <form id="form">
     <input id="quelle" placeholder="URL der Stellenanzeige oder Pfad, z. B. stellen/beispiel.txt" required>
     <button id="knopf">Prüfen</button>
@@ -88,10 +88,10 @@ const drop = $("drop");
 drop.addEventListener("drop", async e => {
   e.preventDefault();
   const datei = e.dataTransfer.files[0];
-  if (!datei || !/\.(txt|md)$/i.test(datei.name)) { drop.textContent = "Bitte eine .txt- oder .md-Datei ziehen."; return; }
-  const r = await fetch("/lebenslauf", { method: "POST", body: JSON.stringify({ text: await datei.text() }) });
+  if (!datei || !/\.(pdf|txt|md)$/i.test(datei.name)) { drop.textContent = "Bitte eine PDF-, .txt- oder .md-Datei ziehen."; return; }
+  const r = await fetch("/lebenslauf", { method: "POST", body: datei });
   drop.classList.toggle("fertig", r.ok);
-  drop.textContent = r.ok ? `✓ ${datei.name} gespeichert (Kontaktdaten entfernt)` : "Speichern fehlgeschlagen.";
+  drop.textContent = r.ok ? `✓ ${datei.name} gespeichert (Kontaktdaten entfernt)` : (await r.json()).text;
 });
 
 $("form").addEventListener("submit", async e => {

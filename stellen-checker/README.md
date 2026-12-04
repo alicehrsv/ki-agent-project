@@ -30,7 +30,7 @@ Vorher `daten/lebenslauf.beispiel.md` nach `daten/lebenslauf.md` kopieren und mi
 
 ## Weboberfläche
 
-`python web.py` starten und http://127.0.0.1:8000 öffnen. URL oder Pfad eingeben, auf "Prüfen" klicken. Den eigenen Lebenslauf (`.txt`/`.md`) kann man auf die Seite ziehen. Er ersetzt `daten/lebenslauf.md`, Kontaktdaten (E-Mail, Telefon, Zeilen wie Adresse oder Geburtsdatum) werden vorher entfernt. Der Server läuft nur lokal und benötigt keine zusätzlichen Pakete.
+`python web.py` starten und http://127.0.0.1:8000 öffnen. URL oder Pfad eingeben, auf "Prüfen" klicken. Den eigenen Lebenslauf (`.pdf`, `.txt` oder `.md`) kann man auf die Seite ziehen. Der Text wird ausgelesen, Kontaktdaten (E-Mail, Telefon, Zeilen wie Adresse, PLZ, Geburtsdatum) werden entfernt, und nur der bereinigte Text landet in `daten/lebenslauf.md`. Das PDF selbst wird nicht gespeichert. Der Server läuft nur lokal (`pypdf` wird nur für den PDF-Upload gebraucht).
 
 ## Wie die Agent-Schleife funktioniert
 
@@ -58,3 +58,5 @@ Sicherheit: Die Tools lesen nur in `daten/` und `stellen/` und schreiben nur in 
 ## Wie das Projekt entstanden ist
 
 Das Projekt wurde in neun kleinen Schritten mit einem Coding Agent (Claude Code) gebaut. Jeder Schritt wurde ausgeführt bzw. getestet und einzeln committet. Dabei wurde von der Anthropic-API auf die kostenlose Groq-API gewechselt. Probleme und Lösungen stehen im `DEVLOG.md`.
+
+**Zusätzliche Funktionen** (nicht Teil der ursprünglichen Aufgabe, nachträglich von mir ergänzt): die Weboberfläche, der Lebenslauf-Upload per Drag and Drop (inkl. PDF) mit automatischer Entfernung von Kontaktdaten und dafür das zusätzliche Paket `pypdf`.

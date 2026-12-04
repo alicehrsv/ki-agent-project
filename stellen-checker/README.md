@@ -30,6 +30,10 @@ Vorher `daten/lebenslauf.beispiel.md` nach `daten/lebenslauf.md` kopieren und mi
 
 ## Weboberfläche
 
+![Demo: Lebenslauf als PDF hochladen, URL der Stelle eingeben, Ergebnis ansehen](docs/demo.gif)
+
+Das GIF zeigt den Ablauf: Lebenslauf-PDF auf die Seite ziehen, Link zu einer Stellenanzeige eingeben, Ergebnis ansehen.
+
 `python web.py` starten und http://127.0.0.1:8000 öffnen. URL oder Pfad eingeben, auf "Prüfen" klicken. Den eigenen Lebenslauf (`.pdf`, `.txt` oder `.md`) kann man auf die Seite ziehen. Der Text wird ausgelesen, Kontaktdaten (E-Mail, Telefon, Zeilen wie Adresse, PLZ, Geburtsdatum) werden entfernt, und nur der bereinigte Text landet in `daten/lebenslauf.md`. Das PDF selbst wird nicht gespeichert. Der Server läuft nur lokal (`pypdf` wird nur für den PDF-Upload gebraucht).
 
 ## Wie die Agent-Schleife funktioniert

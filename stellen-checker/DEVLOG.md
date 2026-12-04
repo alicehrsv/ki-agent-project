@@ -77,3 +77,8 @@
 - **Ziel:** Kurze Netzwerkaussetzer sollen die Prüfung nicht abbrechen.
 - **Problem:** Einmal kam `ConnectionResetError 10054` (Verbindung vom Remotehost geschlossen) von der Groq-API.
 - **Lösung:** `frage_llm` fängt `requests.ConnectionError` und versucht es nach 2 s noch einmal (insgesamt bis zu 3 Versuche, beim dritten wird der Fehler weitergegeben). Test mit gemocktem `requests.post`.
+
+## Demo-GIF fürs README
+- **Ziel:** Ein Screenrecording von PDF-Upload, URL-Eingabe und Ergebnis im README.
+- **Problem:** Kein Videotool (ffmpeg) vorhanden; ein Video wird auf GitHub im README nicht direkt abgespielt. Der Dateiname des PDFs und die Kontaktdaten dürfen nicht im Bild erscheinen.
+- **Lösung:** Mit Playwright (nur in einem Temp-Ordner, nicht in `requirements.txt`) wurde die Seite automatisch bedient und fortlaufend fotografiert, daraus entstand mit Pillow `docs/demo.gif`. Das PDF wurde als neutrales `Lebenslauf.pdf` hochgeladen. Ein erster Lauf scheiterte, weil mein Hilfsserver die UTF-8-Ausgabe nicht gesetzt hatte (`charmap codec can't encode`); `python web.py` ist davon nicht betroffen.

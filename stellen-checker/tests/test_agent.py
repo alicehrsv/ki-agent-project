@@ -36,3 +36,24 @@ def test_abbruch_bei_maximum():
 
     assert starte_agent("Test", llm=endlos_llm).startswith("Abbruch")
     assert len(aufrufe) == MAX_DURCHLAEUFE
+
+
+def test_llm_wiederholt_bei_429(monkeypatch):
+    from stellen_checker import llm
+
+    class Antwort:
+        def __init__(self, status):
+            self.status_code, self.headers = status, {"retry-after": "0"}
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"choices": ["ok"]}
+
+    antworten = [Antwort(429), Antwort(200)]
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.setattr(llm.requests, "post", lambda *a, **k: antworten.pop(0))
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    assert llm.frage_llm([]) == "ok"
+    assert antworten == []

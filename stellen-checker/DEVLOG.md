@@ -67,3 +67,8 @@
 - **Ziel:** Herausfinden, warum trotz Wartezeit ein 429 kommt, ohne Tokens für Testläufe zu verbrauchen.
 - **Problem:** Die Fehlermeldung zeigte nur den Statuscode, nicht den Grund von Groq.
 - **Lösung:** `web.py` und `main.py` geben jetzt den Antworttext der API aus (gekürzt auf 400 Zeichen). Er nennt Limit, Verbrauch und angefragte Tokens.
+
+## Fix – automatischer Wiederholungsversuch bei 429
+- **Ziel:** Prüfungen sollen nicht am Minutenlimit scheitern.
+- **Problem:** Groqs Free-Tier erlaubt nur 8000 Tokens pro Minute für das Modell. Eine Prüfung macht mehrere Aufrufe und überschritt das Limit mittendrin (Meldung: Used 4848, Requested 3915, "try again in 5.7s"). Das wurde erst durch die Anzeige des Fehlertextes erkennbar.
+- **Lösung:** `frage_llm` versucht es bei Status 429 bis zu 3-mal und wartet vorher die Zeit aus dem `retry-after`-Header (sonst 10 s) plus 1 s. Test mit gemocktem `requests.post` und `time.sleep`.

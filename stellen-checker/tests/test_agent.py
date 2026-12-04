@@ -57,3 +57,29 @@ def test_llm_wiederholt_bei_429(monkeypatch):
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
     assert llm.frage_llm([]) == "ok"
     assert antworten == []
+
+
+def test_llm_wiederholt_bei_verbindungsabbruch(monkeypatch):
+    from stellen_checker import llm
+
+    class Antwort:
+        status_code, headers = 200, {}
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"choices": ["ok"]}
+
+    ereignisse = [llm.requests.ConnectionError("abgebrochen"), Antwort()]
+
+    def post(*a, **k):
+        e = ereignisse.pop(0)
+        if isinstance(e, Exception):
+            raise e
+        return e
+
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.setattr(llm.requests, "post", post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    assert llm.frage_llm([]) == "ok"

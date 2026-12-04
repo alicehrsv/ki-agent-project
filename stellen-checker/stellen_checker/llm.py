@@ -16,10 +16,16 @@ def frage_llm(nachrichten: list[dict], tools: list[dict] | None = None) -> dict:
     if tools:
         daten["tools"] = tools
     kopf = {"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"}
-    for _ in range(3):
-        antwort = requests.post(API_URL, json=daten, headers=kopf, timeout=60)
-        if antwort.status_code != 429:
-            break
-        time.sleep(float(antwort.headers.get("retry-after", 10)) + 1)
+    for versuch in range(3):
+        try:
+            antwort = requests.post(API_URL, json=daten, headers=kopf, timeout=60)
+            if antwort.status_code != 429:
+                break
+            pause = float(antwort.headers.get("retry-after", 10)) + 1
+        except requests.ConnectionError:
+            if versuch == 2:
+                raise
+            pause = 2
+        time.sleep(pause)
     antwort.raise_for_status()
     return antwort.json()["choices"][0]

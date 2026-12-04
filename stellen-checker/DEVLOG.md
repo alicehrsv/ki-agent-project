@@ -72,3 +72,8 @@
 - **Ziel:** Prüfungen sollen nicht am Minutenlimit scheitern.
 - **Problem:** Groqs Free-Tier erlaubt nur 8000 Tokens pro Minute für das Modell. Eine Prüfung macht mehrere Aufrufe und überschritt das Limit mittendrin (Meldung: Used 4848, Requested 3915, "try again in 5.7s"). Das wurde erst durch die Anzeige des Fehlertextes erkennbar.
 - **Lösung:** `frage_llm` versucht es bei Status 429 bis zu 3-mal und wartet vorher die Zeit aus dem `retry-after`-Header (sonst 10 s) plus 1 s. Test mit gemocktem `requests.post` und `time.sleep`.
+
+## Fix – Wiederholung bei Verbindungsabbruch
+- **Ziel:** Kurze Netzwerkaussetzer sollen die Prüfung nicht abbrechen.
+- **Problem:** Einmal kam `ConnectionResetError 10054` (Verbindung vom Remotehost geschlossen) von der Groq-API.
+- **Lösung:** `frage_llm` fängt `requests.ConnectionError` und versucht es nach 2 s noch einmal (insgesamt bis zu 3 Versuche, beim dritten wird der Fehler weitergegeben). Test mit gemocktem `requests.post`.

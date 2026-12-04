@@ -1,5 +1,7 @@
 # Stellen-Checker
 
+![Tests](https://github.com/alicehrsv/ki-agent-project/actions/workflows/tests.yml/badge.svg)
+
 Ein kleiner KI-Agent, der eine Stellenanzeige (Datei oder URL) mit deinem Lebenslauf vergleicht und ausgibt, was passt, was fehlt und einen Tipp für die Bewerbung.
 
 ## Beispiel-Ausgabe

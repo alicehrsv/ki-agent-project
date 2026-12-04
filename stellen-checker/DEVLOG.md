@@ -82,3 +82,9 @@
 - **Ziel:** Ein Screenrecording von PDF-Upload, URL-Eingabe und Ergebnis im README.
 - **Problem:** Kein Videotool (ffmpeg) vorhanden; ein Video wird auf GitHub im README nicht direkt abgespielt. Der Dateiname des PDFs und die Kontaktdaten dürfen nicht im Bild erscheinen.
 - **Lösung:** Mit Playwright (nur in einem Temp-Ordner, nicht in `requirements.txt`) wurde die Seite automatisch bedient und fortlaufend fotografiert, daraus entstand mit Pillow `docs/demo.gif`. Das PDF wurde als neutrales `Lebenslauf.pdf` hochgeladen. Ein erster Lauf scheiterte, weil mein Hilfsserver die UTF-8-Ausgabe nicht gesetzt hatte (`charmap codec can't encode`); `python web.py` ist davon nicht betroffen.
+
+## Zusatz – CI-Pipeline mit GitHub Actions
+- **Ziel:** CI/CD wollte ich nochmal lernen und wiederholen. Umgesetzt ist der CI-Teil: Bei jedem Push und Pull Request laufen automatisch alle Tests (`.github/workflows/tests.yml`), dazu ein Status-Badge im README.
+- **Warum sinnvoll:** Fehler fallen sofort auf, nicht erst beim nächsten manuellen Testlauf, und es wird auch in einer sauberen Umgebung (frischer Rechner, nur `requirements.txt`) geprüft. Das zeigt, dass das Projekt auf fremden Rechnern läuft. Die Tests nutzen Mocks, deshalb braucht die Pipeline keinen API-Key.
+- **Warum kein CD:** Die App läuft nur lokal, es gibt keinen Server zum automatischen Ausliefern.
+- **Problem:** Die Pipeline liegt im Hauptordner des Repos, der Code aber in `stellen-checker/`. Lösung: `working-directory: stellen-checker` und Pfad für den Pip-Cache.
